@@ -1,0 +1,11 @@
+{
+  "title": "6. sınıf Matematik – Parçalı Alan Seti",
+  "outcome": "Paralelkenarı dikdörtgene dönüştürerek alanın neden korunduğunu açıklar.",
+  "teacher_guide": "Taban ve dik yüksekliği belirleyin. Sol üçgeni sağa taşımadan önce tahmin isteyin. Parçaların eksilmediğini veya üst üste binmediğini kontrol edin.",
+  "student_task": "Üçgeni taşıyarak dikdörtgen oluştur. Taban ve yükseklik nasıl değişti? Alanın neden korunduğunu açıkla.",
+  "rubric": "Dönüştürme 0–2; taban-yükseklik 0–2; alan korunumu gerekçesi 0–2. Başarı en az 4/6.",
+  "license": "CC BY 4.0",
+  "attribution": "EĞİTİM3D, 2026. Özgün dijital örnek; fiziksel pilot bekliyor.",
+  "version": "1.0",
+  "print_settings": "PLA; 0,2 mm katman; %15 dolgu; 3 mm kalınlık; desteksiz. Birim mm. Kenar ve küçük parça kontrolü öğretmene aittir."
+}

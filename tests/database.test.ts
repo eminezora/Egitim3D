@@ -13,7 +13,7 @@ test('PostgreSQL: migration, idempotent seed, iki okul RLS ve tam üretim/yayın
   const db = new PGlite();
   try {
     await db.exec(
-      `create role anon;create role service_role;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('test.uid',true),'')::uuid$$;grant usage on schema auth to authenticated,anon;grant execute on function auth.uid() to authenticated,anon;create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);`,
+      `create role anon;create role service_role bypassrls;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('test.uid',true),'')::uuid$$;grant usage on schema auth to authenticated,anon;grant execute on function auth.uid() to authenticated,anon;create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);`,
     );
     const migration = readFileSync('supabase/migrations/001_core.sql', 'utf8').replace(
       'create extension if not exists pgcrypto;',
@@ -21,6 +21,14 @@ test('PostgreSQL: migration, idempotent seed, iki okul RLS ve tam üretim/yayın
     );
     await db.exec(migration);
     await db.exec(readFileSync('supabase/migrations/002_resource_assets.sql', 'utf8'));
+    // Reproduce a project whose SQL Editor does not grant service_role table access.
+    await db.exec('set role service_role');
+    await assert.rejects(db.query('select id from profiles'), /permission denied/);
+    await db.exec('reset role');
+    const serviceGrants = readFileSync('supabase/migrations/003_service_role_grants.sql', 'utf8');
+    await db.exec(serviceGrants);
+    await db.exec(serviceGrants); // Repair migration is safe to rerun.
+
     const seed = readFileSync('supabase/seed.sql', 'utf8');
     await db.exec(seed);
     await db.exec(seed);
@@ -43,6 +51,16 @@ test('PostgreSQL: migration, idempotent seed, iki okul RLS ve tam üretim/yayın
         ],
       );
     }
+    await db.exec('set role service_role');
+    assert.equal(
+      (await db.query<{ count: number }>('select count(*)::int count from profiles')).rows[0].count,
+      5,
+    );
+    await db.query("insert into history(actor,action) values($1,'Backend erişim testi')", [
+      ids.admin,
+    ]);
+    await db.query('update profiles set full_name=full_name where id=$1', [ids.admin]);
+    await db.exec('reset role');
     async function as(name: keyof typeof ids) {
       await db.exec('reset role');
       await db.query("select set_config('test.uid',$1,false)", [ids[name]]);

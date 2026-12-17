@@ -56,6 +56,17 @@ export default async function Page() {
     <>
       <h1>Yönetim</h1>
       <section className="panel-card">
+        <h2>E-posta gönderim kontrolü</h2>
+        <p className="muted">Test yalnızca yönetici hesabınızın e-posta adresine gönderilir.</p>
+        <SubmitForm
+          endpoint="/api/mail/test"
+          button="Kendime test e-postası gönder"
+          success="E-posta sunucusu test iletisini kabul etti. Gelen kutunuzu ve spam klasörünüzü kontrol edin."
+        >
+          <input type="hidden" name="test" value="smtp" />
+        </SubmitForm>
+      </section>
+      <section className="panel-card">
         <h2>Açık yayın ayarları ve Veducampus</h2>
         {results[5].data?.map((r) => (
           <div className="panel-card" key={r.id}>

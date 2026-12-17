@@ -24,36 +24,38 @@ export function RequestActions({
   const opts = versions.map((v) => ({ value: v.id, label: 'Sürüm ' + v.number }));
   return (
     <>
-      <section className="panel-card">
-        <h2>Durum ve teslim</h2>
-        <SubmitForm
-          op="status"
-          transform={(raw) => ({
-            ...raw,
-            sets: raw.sets || undefined,
-            date: raw.date || undefined,
-          })}
-        >
-          {hidden}
-          <Field
-            name="status"
-            label="Sonraki aşama"
-            options={statuses
-              .filter(
-                (s) =>
-                  canTransition(status, s, role) ||
-                  (staff && status === 'Taslak' && s === 'Gönderildi'),
-              )
-              .map((s) => ({ value: s, label: s }))}
-          />
-          {staff && status === 'Teslime hazır' && (
-            <>
-              <Field name="sets" type="number" label="Teslim edilen set sayısı" />
-              <Field name="date" type="date" label="Teslim tarihi" />
-            </>
-          )}
-        </SubmitForm>
-      </section>
+      {status !== 'Taslak' && (staff || role === 'student') && (
+        <section className="panel-card">
+          <h2>Durum ve teslim</h2>
+          <SubmitForm
+            op="status"
+            transform={(raw) => ({
+              ...raw,
+              sets: raw.sets || undefined,
+              date: raw.date || undefined,
+            })}
+          >
+            {hidden}
+            <Field
+              name="status"
+              label="Sonraki aşama"
+              options={statuses
+                .filter(
+                  (s) =>
+                    canTransition(status, s, role) ||
+                    (staff && status === 'Taslak' && s === 'Gönderildi'),
+                )
+                .map((s) => ({ value: s, label: s }))}
+            />
+            {staff && status === 'Teslime hazır' && (
+              <>
+                <Field name="sets" type="number" label="Teslim edilen set sayısı" />
+                <Field name="date" type="date" label="Teslim tarihi" />
+              </>
+            )}
+          </SubmitForm>
+        </section>
+      )}
       {staff && (
         <section className="panel-card">
           <h2>Tasarım görevi ata</h2>

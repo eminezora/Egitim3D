@@ -15,8 +15,8 @@ export default async function Page() {
       <div className="eyebrow">SINIFINIZDAN BİR İHTİYAÇ</div>
       <h1>Materyal talebi oluştur</h1>
       <p className="muted">
-        Önce ihtiyacı tanımlayalım. Taslağınızı kaydedin, referans görsellerini ekleyin ve
-        incelemeye gönderin.
+        İhtiyacınızı yazın veya YZ ile alan önerileri hazırlayın. Daha sonra devam etmek için taslak
+        kaydedebilir, hazır olduğunuzda doğrudan incelemeye gönderebilirsiniz.
       </p>
       <div className="panel-card">
         <RequestForm schools={profile.role === 'representative' ? [] : schools || []} />

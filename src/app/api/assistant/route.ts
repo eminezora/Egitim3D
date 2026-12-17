@@ -3,14 +3,16 @@ import { member, configured } from '@/lib/supabase';
 import { checkOrigin, checked, failure } from '@/lib/http';
 import { examples } from '@/lib/catalog';
 import { z } from 'zod';
+import { llmSettings, llmServiceError } from '@/lib/llm';
+export const runtime = 'nodejs';
+export const maxDuration = 60;
 export async function POST(req: Request) {
   try {
     checkOrigin(req);
     if (!configured())
       return NextResponse.json({ error: 'Oturum ve aktif üyelik gerekiyor.' }, { status: 401 });
     const { client } = await member();
-    if (!process.env.LLM_API_KEY || !process.env.LLM_MODEL)
-      return NextResponse.json({ error: 'Yardımcı henüz yapılandırılmadı' }, { status: 503 });
+    const settings = llmSettings();
     const { message } = z
       .object({ message: z.string().trim().min(2).max(4000) })
       .parse(await req.json());
@@ -34,31 +36,31 @@ export async function POST(req: Request) {
       })),
       ...(resources || []).map((r) => ({ ...r, url: '/katalog/' + r.slug })),
     ];
-    const response = await fetch(
-      `${process.env.LLM_BASE_URL || 'https://api.openai.com/v1'}/chat/completions`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${process.env.LLM_API_KEY}`,
-        },
-        body: JSON.stringify({
-          model: process.env.LLM_MODEL,
-          max_tokens: 1200,
-          messages: [
-            {
-              role: 'system',
-              content:
-                'Türkçe EĞİTİM3D yardımcısısın. Talep düzenle, eksik alan öner, tasarım ölçütü ve pilot kontrol listesi taslağı hazırla. İnsan eliyle CAD tasarımı yapılır. Onay, güvenlik, yayın, teslim kararı verme ve değişiklik yaptığını iddia etme. Özel veri isteme. Yalnız aşağıdaki açık kataloğun gerçek bağlantılarını öner; dosyası olmayanları fikir olarak belirt. Katalog: ' +
-                JSON.stringify(catalog),
-            },
-            { role: 'user', content: message },
-          ],
-        }),
-        signal: AbortSignal.timeout(30000),
+    const response = await fetch(settings.endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${settings.key}`,
       },
-    );
-    if (!response.ok) throw new Error('Yardımcı hizmeti yanıt veremedi.');
+      body: JSON.stringify({
+        model: settings.model,
+        ...settings.outputLimit,
+        messages: [
+          {
+            role: 'system',
+            content:
+              'Türkçe EĞİTİM3D yardımcısısın. Talep düzenle, eksik alan öner, tasarım ölçütü ve pilot kontrol listesi taslağı hazırla. İnsan eliyle CAD tasarımı yapılır. Onay, güvenlik, yayın, teslim kararı verme ve değişiklik yaptığını iddia etme. Özel veri isteme. Yalnız aşağıdaki açık kataloğun gerçek bağlantılarını öner; dosyası olmayanları fikir olarak belirt. Katalog: ' +
+              JSON.stringify(catalog),
+          },
+          { role: 'user', content: message },
+        ],
+      }),
+      signal: AbortSignal.timeout(45000),
+    });
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({}));
+      throw new Error(llmServiceError(error.error?.code, response.status));
+    }
     const data = await response.json();
     return NextResponse.json({
       message: data.choices?.[0]?.message?.content || 'Yanıt alınamadı.',

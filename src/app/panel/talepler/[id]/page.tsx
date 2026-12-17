@@ -32,6 +32,16 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <div className="eyebrow">{r.tracking}</div>
       <h1>{r.title}</h1>
       <span className="tag">{r.status}</span>
+      {r.status === 'Taslak' && profile.role !== 'student' && (
+        <div className="alert spacer">
+          Bu talep henüz gönderilmedi. Taslağı tamamlayıp “İncelemeye gönder” düğmesine basın.
+          <p>
+            <a className="button small" href="#talep-duzenle">
+              Taslağı tamamla ve gönder
+            </a>
+          </p>
+        </div>
+      )}
       {r.delivered_sets && (
         <p>
           Teslim: {r.delivered_sets} set · {r.delivered_on}
@@ -68,7 +78,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             </dl>
           </section>
           {r.status === 'Taslak' && profile.role !== 'student' && (
-            <section className="panel-card">
+            <section className="panel-card" id="talep-duzenle">
               <h2>Taslağı düzenle</h2>
               <RequestForm schools={[]} initial={r} />
             </section>

@@ -5,6 +5,7 @@ import { Menu, MapPin } from 'lucide-react';
 import './globals.css';
 import { AuthFragmentRouter } from '@/components/AuthFragmentRouter';
 import { HeaderAccount } from '@/components/HeaderAccount';
+import { HeaderRequestLink } from '@/components/HeaderRequestLink';
 import { Suspense } from 'react';
 export const metadata: Metadata = {
   title: { default: 'EĞİTİM3D | Birlikte tasarla, öğrenmeye dokun', template: '%s | EĞİTİM3D' },
@@ -39,9 +40,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             >
               <HeaderAccount className="login-link" />
             </Suspense>
-            <Link href="/panel/talep" className="button small">
-              Materyal Talep Et
-            </Link>
+            <HeaderRequestLink className="button small" />
           </div>
           <details className="mobile-menu">
             <summary aria-label="Menüyü aç">
@@ -53,7 +52,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <Suspense fallback={<Link href="/panel">Hesabım</Link>}>
                 <HeaderAccount />
               </Suspense>
-              <Link href="/panel/talep">Materyal Talep Et</Link>
+              <HeaderRequestLink />
             </div>
           </details>
         </header>

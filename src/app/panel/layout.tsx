@@ -37,7 +37,11 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <strong>{profile.full_name}</strong>
         <small>{roles[profile.role as Role]}</small>
         <Link href="/panel">Genel bakış</Link>
-        {profile.role !== 'student' && <Link href="/panel/talep">Yeni materyal talebi</Link>}
+        {profile.role !== 'student' && (
+          <Link href="/panel/talep" className="button">
+            Yeni materyal talebi
+          </Link>
+        )}
         <Link href="/panel/yardimci">EĞİTİM3D Yardımcısı</Link>
         {profile.role === 'admin' && <Link href="/panel/yonetim">Yönetim</Link>}
         <Link href="/aktivasyon">Parola değiştir</Link>

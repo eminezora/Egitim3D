@@ -24,11 +24,6 @@ export default async function Page() {
           <h1>Merhaba, {profile.full_name.split(' ')[0]}.</h1>
           <p>İhtiyaçları takip edin, öğrenme araçlarını birlikte geliştirin.</p>
         </div>
-        {profile.role !== 'student' && (
-          <Link className="button" href="/panel/talep">
-            Yeni talep oluştur
-          </Link>
-        )}
       </div>
       <div className="stats">
         <div className="stat">

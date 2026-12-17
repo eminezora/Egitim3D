@@ -71,14 +71,11 @@ test('Yarım kalan onay, kayıtlı Auth kullanıcısını yeniden kullanır', as
   await approveMembership(gateway, input);
   assert.deepEqual(calls, ['remember', 'prepare']);
 });
-test('Türkçe adlardan izin verilen uzunlukta, başvuruya bağlı kullanıcı adı üretilir', () => {
-  const username = applicationUsername('Ayşe Bingöl ŞİMŞEK', application.id);
-  assert.match(username, /^[a-z0-9._-]{3,40}$/);
-  assert.ok(username.startsWith('ayse.bingol.simsek.'));
-  assert.notEqual(
-    username,
-    applicationUsername('Ayşe Bingöl ŞİMŞEK', '11111111-0000-4000-8000-000000000111'),
-  );
+test('Türkçe adlardan kısa ve anlaşılır kullanıcı adı üretilir', () => {
+  assert.equal(applicationUsername('Ayşe Bingöl'), 'ayse.bingol');
+  assert.equal(applicationUsername('Ayşe Bingöl ŞİMŞEK'), 'ayse.bingol.simsek');
+  assert.match(applicationUsername('Çok Uzun Bir Öğretmenin Adı Soyadı'), /^[a-z0-9._-]{3,30}$/);
+  assert.match(applicationUsername('A'), /^[a-z0-9._-]{3,30}$/);
 });
 test('Yönetici bildirimi doğru alıcıya gider ve e-postadan doğrudan onay verilemez', () => {
   const m = applicationMail(

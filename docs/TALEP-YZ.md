@@ -27,3 +27,11 @@ Evren `terms_not_accepted` döndürürse kullanım şartlarını hesap sahibi Ev
 - Öneri şeması, yetkisiz alanların ayıklanması, uzunluk/kademe sınırları, öğretmen yazısının korunması ve sağlayıcı eşleşmesi otomatik testleri.
 - Oturumlu yerel tarayıcıda iki düğme, eksik alan bildirimi ve eksik YZ yapılandırması yanıtı kontrol edildi; üretime test talebi eklenmedi.
 - Gerçek Evren yanıtı ancak Vercel anahtarı eklendikten sonra doğrulanabilir.
+
+## 17 Aralık: zorunlu alanların sadeleştirilmesi
+
+Gönderim için yalnız başlık (en az 5 karakter), sınıf/yaş, ders veya konu, ihtiyaç açıklaması ve 1–10000 arası adet gerekir. Kademe, öğrenme çıktısı, etkinlik, ölçü, renk, erişilebilirlik, tarih ve kullanım koşulları isteğe bağlıdır. Girilen tarih geçerli olmalıdır. Başlık uyarısı yalnız gerçekten geçersiz başlıkta gösterilir. Bu kurallar veritabanındaki `perform_action` gönderim kontrolüne de uygulanır.
+
+Parola belirleme alt sınırı 8 karakterdir; e-posta metni ve aktivasyon ekranı buna göre güncellenmiştir. Kullanıcı adı `ad.soyad` biçiminde üretilir. Aynı ad varsa veritabanı kilidiyle `.2`, `.3` eklenir; bekleyen başvuruların ayırdığı isimler de kontrol edilir. Önceki otomatik UUID ekleri hesap kimliği değiştirilmeden sadeleştirilir. Ayşe Bingöl için yeni kullanıcı adı `ayse.bingol` olmuştur. Mevcut parolalar değiştirilmez.
+
+`20261217204111_simplify_requests_and_usernames.sql` Supabase CLI ile oluşturuldu, gerçek PostgreSQL testlerinden sonra canlı projeye uygulandı. Ek testler temel alanlarla gönderim, eksik ihtiyaç reddi, 8 karakter parola, ad çakışması, bekleyen kullanıcı adı rezervasyonu ve yetki sınırlarını doğrular. Toplam 25 test geçmiştir.

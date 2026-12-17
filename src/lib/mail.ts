@@ -66,8 +66,8 @@ export function activationMail(
   return {
     to,
     subject: 'EĞİTİM3D — Üyeliğiniz onaylandı, parolanızı belirleyin',
-    text: `Sayın ${a.full_name},\n${a.school_name} adına üyelik başvurunuz onaylandı.\nKullanıcı adınız: ${a.invite_username}\nKişisel parolanızı belirleyin: ${link}\nBu bağlantı tek kullanımlıktır. En az 12 karakterlik parolanızı kendiniz belirleyin.`,
-    html: `<h2>Üyeliğiniz onaylandı</h2><p>Sayın ${escapeHtml(a.full_name)}, ${escapeHtml(a.school_name)} adına başvurunuz onaylandı.</p><p>Kullanıcı adınız: <strong>${escapeHtml(a.invite_username)}</strong></p><p><a href="${escapeHtml(link)}">Hesabımı etkinleştir ve parolamı belirle</a></p><p>Bu bağlantı tek kullanımlıktır. En az 12 karakterlik kişisel parolanızı kendiniz belirleyin.</p>`,
+    text: `Sayın ${a.full_name},\n${a.school_name} adına üyelik başvurunuz onaylandı.\nKullanıcı adınız: ${a.invite_username}\nKişisel parolanızı belirleyin: ${link}\nBu bağlantı tek kullanımlıktır. En az 8 karakterlik parolanızı kendiniz belirleyin.`,
+    html: `<h2>Üyeliğiniz onaylandı</h2><p>Sayın ${escapeHtml(a.full_name)}, ${escapeHtml(a.school_name)} adına başvurunuz onaylandı.</p><p>Kullanıcı adınız: <strong>${escapeHtml(a.invite_username)}</strong></p><p><a href="${escapeHtml(link)}">Hesabımı etkinleştir ve parolamı belirle</a></p><p>Bu bağlantı tek kullanımlıktır. En az 8 karakterlik kişisel parolanızı kendiniz belirleyin.</p>`,
   };
 }
 export async function sendMail(message: MailMessage) {

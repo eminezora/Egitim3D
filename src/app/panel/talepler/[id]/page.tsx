@@ -61,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                         grade: 'Sınıf',
                         subject: 'Ders',
                         outcome: 'Öğrenme çıktısı',
-                        difficulty: 'Zorlanılan nokta',
+                        difficulty: 'İhtiyaç açıklaması',
                         activity: 'Sınıf etkinliği',
                         quantity: 'Set / adet',
                         size: 'Boyut',

@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { db, adminDb, member } from '@/lib/supabase';
 import { checkOrigin, checked, failure } from '@/lib/http';
 import { z } from 'zod';
+import { passwordSchema } from '@/lib/validation';
 export async function POST(req: Request) {
   try {
     checkOrigin(req);
@@ -14,7 +15,7 @@ export async function POST(req: Request) {
     }
     if (input.op === 'password') {
       await member();
-      const password = z.string().min(12).max(128).parse(input.password);
+      const password = passwordSchema.parse(input.password);
       checked(await client.auth.updateUser({ password }));
       return NextResponse.json({ ok: true });
     }

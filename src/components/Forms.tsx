@@ -130,13 +130,13 @@ export function AuthForm({ mode = 'login' }: { mode?: 'login' | 'reset' | 'passw
       >
         {password ? (
           <label>
-            Yeni parola (en az 12 karakter)
+            Yeni parola (en az 8 karakter)
             <input
               type="password"
               name="password"
               autoComplete="new-password"
               required
-              minLength={12}
+              minLength={8}
             />
           </label>
         ) : reset ? (

@@ -29,7 +29,7 @@ export type ApprovalGateway = {
   ) => Promise<{ approved: boolean; username: string }>;
   release: (id: string, token: string, message: string) => Promise<void>;
 };
-export function applicationUsername(name: string, id: string) {
+export function applicationUsername(name: string) {
   const base =
     name
       .toLocaleLowerCase('tr')
@@ -43,8 +43,9 @@ export function applicationUsername(name: string, id: string) {
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9]+/g, '.')
       .replace(/^\.+|\.+$/g, '')
-      .slice(0, 24) || 'ogretmen';
-  return base + '.' + id.replace(/-/g, '').slice(0, 12);
+      .slice(0, 30)
+      .replace(/\.+$/g, '') || 'ogretmen';
+  return base.length >= 3 ? base : 'uye.' + base;
 }
 export async function approveMembership(
   gateway: ApprovalGateway,
@@ -57,7 +58,7 @@ export async function approveMembership(
   if (!a || !token) throw new Error('Başvuru işleme alınamadı.');
   try {
     const uid = a.invite_user_id || (await gateway.createUser(a));
-    const username = a.invite_username || applicationUsername(a.full_name, a.id);
+    const username = a.invite_username || applicationUsername(a.full_name);
     await gateway.remember(a.id, token, uid, username);
     return await gateway.prepare(a.id, token, input.actor);
   } catch (error) {

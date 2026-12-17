@@ -47,6 +47,9 @@ export function RequestForm({
     return (
       <label key={name}>
         {requestFieldLabels[name]}
+        {['title', 'grade', 'subject', 'difficulty', 'quantity'].includes(name)
+          ? ' *'
+          : ' (isteğe bağlı)'}
         {name === 'level' ? (
           <select {...props}>
             <option value="">Seçin</option>
@@ -90,7 +93,7 @@ export function RequestForm({
       setMessage(
         'Lütfen şu alanları tamamlayın veya düzeltin: ' +
           keys.map((k) => requestFieldLabels[k] || k).join(', ') +
-          '. Talep başlığı en az 5 karakter olmalıdır.',
+          (issues.includes('title') ? '. Talep başlığı en az 5 karakter olmalıdır.' : '.'),
       );
       return;
     }
@@ -210,9 +213,10 @@ export function RequestForm({
         )}
       </section>
       <p className="muted">
-        Taslak için yalnızca başlık yeterlidir. İncelemeye gönderirken aşağıdaki alanları
-        tamamlayın. Bilmediğiniz ölçüler için “Tasarım ekibiyle belirlenecek”, renk için “Fark
-        etmez” yazabilirsiniz.
+        Taslak için yalnızca başlık yeterlidir. İncelemeye göndermek için * işaretli alanları
+        tamamlayın: başlık, sınıf / yaş grubu, ders veya konu, ihtiyaç açıklaması ve adet. Diğer
+        alanlar isteğe bağlıdır. Bilmediğiniz ölçüler için “Tasarım ekibiyle belirlenecek”, renk
+        için “Fark etmez” yazabilirsiniz.
       </p>
       <div className="form-grid">
         <div className="full">{field('title')}</div>

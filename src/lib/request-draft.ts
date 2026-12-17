@@ -5,7 +5,7 @@ export const requestFieldLabels: Record<string, string> = {
   grade: 'Sınıf / yaş grubu',
   subject: 'Ders veya öğrenme alanı',
   outcome: 'Öğrenme çıktısı veya konu',
-  difficulty: 'Öğrencilerin zorlandığı nokta',
+  difficulty: 'İhtiyaç açıklaması',
   activity: 'Sınıf etkinliği',
   quantity: 'Set / adet',
   size: 'Yaklaşık boyut',

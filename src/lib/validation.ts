@@ -1,19 +1,24 @@
 import { z } from 'zod';
 const text = z.string().trim().min(1).max(6000);
 const id = z.uuid();
+const optionalText = z.string().trim().max(6000).optional().default('');
+export const passwordSchema = z.string().min(8, 'Parola en az 8 karakter olmalıdır.').max(128);
 export const detailsSchema = z.object({
-  level: text,
+  level: optionalText,
   grade: text,
   subject: text,
-  outcome: text,
+  outcome: optionalText,
   difficulty: text,
-  activity: text,
+  activity: optionalText,
   quantity: z.coerce.number().int().min(1).max(10000),
-  size: text,
-  color: text,
-  accessibility: text,
-  needed_on: z.iso.date(),
-  conditions: text,
+  size: optionalText,
+  color: optionalText,
+  accessibility: optionalText,
+  needed_on: z
+    .union([z.iso.date(), z.literal('')])
+    .optional()
+    .default(''),
+  conditions: optionalText,
 });
 export const applicationSchema = z.object({
   school_id: id.optional(),

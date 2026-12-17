@@ -199,7 +199,8 @@ function ApplicationCard({
             </label>
           )}
           <p className="muted">
-            Rol: Okul temsilcisi · Kullanıcı adı: {applicationUsername(a.full_name, a.id)}
+            Rol: Okul temsilcisi · Kullanıcı adı önerisi: {applicationUsername(a.full_name)} (Aynı
+            ad varsa kısa bir sayı eklenir.)
           </p>
           <label className="checkbox">
             <input name="verified" type="checkbox" required />

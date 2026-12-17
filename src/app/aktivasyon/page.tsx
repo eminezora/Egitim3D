@@ -11,7 +11,7 @@ export default async function Page() {
     <div className="auth-card">
       <h1>Kişisel parolanızı belirleyin</h1>
       <p className="muted">
-        Paylaşılan okul parolası kullanılmaz. En az 12 karakterlik kişisel bir parola seçin.
+        Paylaşılan okul parolası kullanılmaz. En az 8 karakterlik kişisel bir parola seçin.
       </p>
       <AuthForm mode="password" />
     </div>

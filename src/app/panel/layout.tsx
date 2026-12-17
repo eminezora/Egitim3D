@@ -3,7 +3,11 @@ import { member, configured } from '@/lib/supabase';
 import { roles, type Role } from '@/lib/workflow';
 import { Logout } from '@/components/Forms';
 import { redirect } from 'next/navigation';
+import { after } from 'next/server';
+import { adminDb } from '@/lib/supabase';
+import { processMembershipMail } from '@/lib/mail-jobs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 export default async function Layout({ children }: { children: React.ReactNode }) {
   if (!configured())
     return (
@@ -31,6 +35,13 @@ export default async function Layout({ children }: { children: React.ReactNode }
   } catch {
     redirect('/giris');
   }
+  after(async () => {
+    try {
+      await processMembershipMail(adminDb());
+    } catch {
+      console.error('Panel e-posta kuyruğu işlenemedi.');
+    }
+  });
   return (
     <div className="panel-layout">
       <aside className="sidebar">

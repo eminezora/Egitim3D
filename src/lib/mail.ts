@@ -70,6 +70,25 @@ export function activationMail(
     html: `<h2>Üyeliğiniz onaylandı</h2><p>Sayın ${escapeHtml(a.full_name)}, ${escapeHtml(a.school_name)} adına başvurunuz onaylandı.</p><p>Kullanıcı adınız: <strong>${escapeHtml(a.invite_username)}</strong></p><p><a href="${escapeHtml(link)}">Hesabımı etkinleştir ve parolamı belirle</a></p><p>Bu bağlantı tek kullanımlıktır. En az 8 karakterlik kişisel parolanızı kendiniz belirleyin.</p>`,
   };
 }
+export function requestStatusMail(
+  to: string,
+  request: { id: string; title: string; tracking: string },
+  kind: 'request_received' | 'request_review',
+  origin: string,
+): MailMessage {
+  const heading = kind === 'request_received' ? 'Talebiniz alındı' : 'Talebiniz incelemeye alındı';
+  const description =
+    kind === 'request_received'
+      ? 'Proje ekibi talebinizi inceleyecek. Gelişmeleri panelinizden takip edebilirsiniz.'
+      : 'Proje ekibi ihtiyacınızı değerlendiriyor. Gelişmeleri panelinizden takip edebilirsiniz.';
+  const link = new URL('/panel/talepler/' + request.id, origin).toString();
+  return {
+    to,
+    subject: `EĞİTİM3D — ${heading} (${request.tracking})`,
+    text: `${heading}.\nTalep: ${request.title}\nTakip numaranız: ${request.tracking}\n${description}\nTalebinizi görüntüleyin: ${link}`,
+    html: `<h2>${heading}</h2><p>Talep: ${escapeHtml(request.title)}<br>Takip numaranız: <strong>${escapeHtml(request.tracking)}</strong></p><p>${description}</p><p><a href="${escapeHtml(link)}">Talebimi görüntüle</a></p>`,
+  };
+}
 export async function sendMail(message: MailMessage) {
   const cfg = smtpSettings();
   if (!cfg) throw new Error('SMTP henüz yapılandırılmadı.');

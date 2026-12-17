@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, MapPin } from 'lucide-react';
 import './globals.css';
+import { AuthFragmentRouter } from '@/components/AuthFragmentRouter';
 export const metadata: Metadata = {
   title: { default: 'EĞİTİM3D | Birlikte tasarla, öğrenmeye dokun', template: '%s | EĞİTİM3D' },
   description:
@@ -12,6 +13,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr" data-scroll-behavior="smooth">
       <body>
+        <AuthFragmentRouter />
         <header className="header">
           <Link href="/" className="brand">
             <Image src="/brand/icon.svg" width={34} height={34} alt="" />

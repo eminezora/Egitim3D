@@ -90,3 +90,11 @@ Ayrı Supabase **test** projesinde:
 12. Gerçek LLM anahtarıyla yardım isteyin; özel dosya/görsel gönderilmediğini sağlayıcı isteğinde kontrol edin.
 
 Test kayıtlarını üretime taşımayın. Bu dosyadaki yerel doğrulama, kurumsal kabul ve gerçek hizmet testlerinin yerini almaz.
+
+## 17 Aralık 2026: üyelik bildirimi ve tek onay güncellemesi
+
+- Otomatik testler: **20/20 geçti**. Önceki akışlara ek olarak tek onay, tekrarlanan onay, kesilen hazırlığın yeniden başlaması, Türkçe kullanıcı adı, e-posta içeriği/HTML kaçışı ve SMTP ayar denetimi test edildi.
+- Gerçek PostgreSQL motorunda 004 migration; aktif yönetici bildirimi, hesap/onay atomik işlemi, işlem kilidi, süresi geçmiş kilit, gönderim başarısızlığı/yeniden deneme, mevcut yönetici hesabının dönüştürülememesi ve eski genel onay yolunun kapatılması doğrulandı.
+- Canlı Supabase’e `membership_notifications_and_single_approval` migration’ı uygulandı. `mail_jobs` RLS açık; anon ve authenticated rollerinin ayrıcalıklı onay fonksiyonunu doğrudan çalıştıramadığı kontrol edildi.
+- Üretime sahte başvuru veya kullanıcı eklenmedi; mevcut yönetici hesabı korundu.
+- Uygulamanın SMTP değişkenleri yerel ortamda tanımlı olmadığı için gerçek bildirim ve aktivasyon e-postası teslimi henüz doğrulanmadı. Sonraki kabul adımları `docs/UYELIK-AKISI.md` içinde.

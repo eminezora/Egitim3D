@@ -19,6 +19,8 @@ export async function POST(req: Request) {
         verified: z.literal(true),
       })
       .parse(await req.json());
+    if (input.application_id)
+      throw new Error('Üyelik başvurularını başvuru kartındaki tek onay düğmesiyle tamamlayın.');
     const db = adminDb();
     if (input.role === 'representative' && !input.school_id)
       throw new Error('Temsilci için okul seçin.');
@@ -52,16 +54,14 @@ export async function POST(req: Request) {
     } else {
       const { data } = checked(await db.auth.admin.inviteUserByEmail(input.email, { redirectTo }));
       if (!data.user) throw new Error('Davet oluşturulamadı');
-      const result = await db
-        .from('profiles')
-        .insert({
-          id: data.user.id,
-          email: input.email.toLowerCase(),
-          username: input.username,
-          full_name: input.full_name,
-          role: input.role,
-          school_id: input.school_id,
-        });
+      const result = await db.from('profiles').insert({
+        id: data.user.id,
+        email: input.email.toLowerCase(),
+        username: input.username,
+        full_name: input.full_name,
+        role: input.role,
+        school_id: input.school_id,
+      });
       if (result.error) {
         await db.auth.admin.deleteUser(data.user.id);
         throw new Error(result.error.message);
@@ -70,17 +70,11 @@ export async function POST(req: Request) {
         await db.from('invitations').insert({ user_id: data.user.id, invited_by: profile.id }),
       );
     }
-    if (input.application_id)
-      checked(
-        await db.from('applications').update({ status: 'approved' }).eq('id', input.application_id),
-      );
     checked(
-      await db
-        .from('history')
-        .insert({
-          actor: profile.id,
-          action: `Davet ${input.resend ? 'yenilendi' : 'gönderildi'}: ${input.username}`,
-        }),
+      await db.from('history').insert({
+        actor: profile.id,
+        action: `Davet ${input.resend ? 'yenilendi' : 'gönderildi'}: ${input.username}`,
+      }),
     );
     return NextResponse.json({ ok: true });
   } catch (e) {

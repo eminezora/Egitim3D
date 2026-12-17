@@ -28,7 +28,7 @@ npm start
 ## Supabase kurulum sırası
 
 1. Yeni Supabase projesi açın. Proje URL’sini ve publishable/legacy anon anahtarını `.env.local` içindeki `NEXT_PUBLIC_SUPABASE_URL` ve `NEXT_PUBLIC_SUPABASE_ANON_KEY` alanlarına yazın. `SUPABASE_SERVICE_ROLE_KEY` yalnızca sunucuya ait service role / secret key olmalıdır. Bu anahtara `NEXT_PUBLIC_` öneki vermeyin.
-2. SQL Editor’da sırasıyla `supabase/migrations/001_core.sql` , `002_resource_assets.sql` ve `003_service_role_grants.sql` dosyalarını çalıştırın. 003 dosyası sunucu rolüne gerekli tablo izinlerini açıkça verir ve tekrar çalıştırılabilir. Diğerleri tek seferlik migration’lardır; sıfırdan yeniden kurulum dışında tekrar çalıştırmayın. Supabase CLI kullanıyorsanız migration geçmişini onunla yönetin.
+2. SQL Editor’da sırasıyla `supabase/migrations/001_core.sql` , `002_resource_assets.sql` ve `003_service_role_grants.sql` ve `004_membership_workflow.sql` dosyalarını çalıştırın. 003 dosyası sunucu rolüne gerekli tablo izinlerini açıkça verir ve tekrar çalıştırılabilir. Diğerleri tek seferlik migration’lardır; sıfırdan yeniden kurulum dışında tekrar çalıştırmayın. Supabase CLI kullanıyorsanız migration geçmişini onunla yönetin.
 3. `supabase/seed.sql` çalıştırın veya `npm run seed` kullanın. Seed idempotenttir; kurum koduna göre ekler, mevcut okul ve üyelikleri değiştirmez. 17 okul başlangıçta “Teyit bekliyor” durumundadır. Gökkaya adları ayrı teyit listesine yazılır; kurum kodu uydurulmaz.
 4. Migration model/H5P için özel `private` (50 MB) ve görseller için özel `private-images` (10 MB) Storage kovalarını oluşturur. Genel erişim ve doğrudan istemci yazma politikası yoktur. İmzalı yükleme bağlantılarını yalnız yetki denetiminden geçen sunucu üretir. Görseller en fazla 5 adet, her biri 10 MB; model/H5P dosyaları 50 MB. Dosyalar doğrudan tarayıcıdan Storage’a PUT edilir. Yükleme sonrası sunucu boyut ve içerik imzasını kontrol eder; doğrulanmamış dosyalar indirilemez veya sürüme bağlanamaz. Görsel ön izlemesi tarayıcıda yereldir.
 5. Authentication → URL Configuration: Site URL alanını `NEXT_PUBLIC_SITE_URL` ile aynı yapın. Redirect allow list’e `http://localhost:3000/auth/callback` ve üretim alan adınızın `/auth/callback` adresini ekleyin. Production ve preview adreslerini karıştırmayın.
@@ -71,6 +71,14 @@ npm run admin:init
 ```
 
 Komut davet e-postası gönderir; parola üretmez. Aktif yönetici zaten varsa çalışmayı reddeder. İşlemden sonra ADMIN alanlarını ortamdan kaldırabilirsiniz. Davet alan kişi bağlantıdan kendi parolasını belirler.
+
+## Başvuru bildirimi ve tek onayla üyelik
+
+Yeni başvuru aktif yöneticilere e-posta ve panel bildirimi oluşturur. Yönetici **Onayla ve aktivasyon daveti gönder** ile tek işlem yapar; okul temsilcisi hesabı ve kişisel kullanıcı adı otomatik hazırlanır, öğretmen kendi parolasını tek kullanımlık bağlantıdan belirler. Başvuruda parola istenmez.
+
+Bu özellik için **004_membership_workflow.sql** ve uygulamanın **SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / SMTP_FROM_EMAIL** ayarları gerekir. Supabase panelindeki SMTP bilgileri uygulamadan okunamaz; aynı gönderici bilgilerinin Vercel ortamına eklenmesi gerekir. Yeni akışın ayrıntılı kurulum ve hata/yeniden deneme açıklaması: [Üyelik akışı](docs/UYELIK-AKISI.md).
+
+Kurulum sırasında mevcut üyeler ve başvurular korunur; migration eksikse yönetim ekranı kurulum mesajı gösterir ve kamuya açık başvurular alınmaya devam eder. SMTP yokken e-posta gönderildiği iddia edilmez.
 
 ## İşlevler ve yetkiler
 

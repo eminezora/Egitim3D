@@ -98,7 +98,17 @@ export default async function Page() {
           notifications.map((n) => (
             <div className="inline" key={n.id}>
               <p>
-                <Link href={'/panel/talepler/' + n.request_id}>{n.content}</Link>
+                <Link
+                  href={
+                    n.request_id
+                      ? '/panel/talepler/' + n.request_id
+                      : profile.role === 'admin'
+                        ? '/panel/yonetim#basvurular'
+                        : '/panel'
+                  }
+                >
+                  {n.content}
+                </Link>
               </p>
               <SubmitForm op="notify_read" button="Okundu">
                 <input type="hidden" name="id" value={n.id} />

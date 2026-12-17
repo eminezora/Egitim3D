@@ -1,5 +1,6 @@
 'use client';
 import { Field, SubmitForm } from './Forms';
+import { ApplicationReview, type ReviewApplication } from './ApplicationReview';
 type School = { id: string; name: string; code: string; verification: string; source_url: string };
 type Profile = {
   id: string;
@@ -9,32 +10,33 @@ type Profile = {
   role: string;
   active: boolean;
 };
-type Application = {
-  id: string;
-  school_name: string;
-  full_name: string;
-  email: string;
-  status: string;
-  website: string;
-  code: string;
-};
 type Check = { id: string; name: string; note: string; resolved_school_id: string | null };
 export function Admin({
   schools,
   profiles,
   applications,
   checks,
+  workflowReady,
+  mailReady,
 }: {
   schools: School[];
   profiles: Profile[];
-  applications: Application[];
+  applications: ReviewApplication[];
   checks: Check[];
+  workflowReady: boolean;
+  mailReady: boolean;
 }) {
   const opts = schools.map((s) => ({ value: s.id, label: s.name }));
   return (
     <>
+      <ApplicationReview
+        applications={applications}
+        schools={schools}
+        enabled={workflowReady}
+        mailReady={mailReady}
+      />
       <section className="panel-card">
-        <h2>Kişisel hesap ve davet</h2>
+        <h2>Diğer proje üyeleri için kişisel davet</h2>
         <p className="muted">
           Temsil yetkisini kurumla doğrulayın. Doğrulanmış okul kaydını seçin. Ortak okul şifresi
           oluşturulmaz.
@@ -45,7 +47,6 @@ export function Admin({
           transform={(raw) => ({
             ...raw,
             school_id: raw.school_id || undefined,
-            application_id: raw.application_id || undefined,
             verified: raw.verified === 'on',
             resend: raw.resend === 'on',
           })}
@@ -79,14 +80,6 @@ export function Admin({
               required={false}
               options={opts}
             />
-            <Field
-              name="application_id"
-              label="İlişkili başvuru (varsa)"
-              required={false}
-              options={applications
-                .filter((a) => a.status === 'pending')
-                .map((a) => ({ value: a.id, label: a.school_name + ' / ' + a.full_name }))}
-            />
           </div>
           <label className="checkbox">
             <input type="checkbox" name="verified" required />
@@ -97,37 +90,6 @@ export function Admin({
             Mevcut üyenin davetini tek kullanımlık parola belirleme bağlantısıyla yenile.
           </label>
         </SubmitForm>
-      </section>
-      <section className="panel-card">
-        <h2>Üyelik başvuruları</h2>
-        {applications.length ? (
-          applications.map((a) => (
-            <div className="panel-card" key={a.id}>
-              <strong>{a.school_name}</strong>
-              <p className="muted">
-                {a.full_name} · {a.email} · {a.code || 'Kurum kodu bilinmiyor'}
-                <br />
-                <a href={a.website} target="_blank" rel="noreferrer">
-                  {a.website}
-                </a>{' '}
-                · {a.status}
-              </p>
-              <SubmitForm op="approve_application" button="Başvuru kararını kaydet">
-                <input type="hidden" name="id" value={a.id} />
-                <Field
-                  name="status"
-                  label="Karar (onay tek başına yetki vermez; ayrıca kişisel davet gönderin)"
-                  options={[
-                    { value: 'approved', label: 'Doğrulandı' },
-                    { value: 'rejected', label: 'Reddedildi' },
-                  ]}
-                />
-              </SubmitForm>
-            </div>
-          ))
-        ) : (
-          <p className="muted">Başvuru yok.</p>
-        )}
       </section>
       <section className="panel-card">
         <h2>Okul doğrulama</h2>

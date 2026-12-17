@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { Menu, MapPin } from 'lucide-react';
 import './globals.css';
 import { AuthFragmentRouter } from '@/components/AuthFragmentRouter';
+import { HeaderAccount } from '@/components/HeaderAccount';
+import { Suspense } from 'react';
 export const metadata: Metadata = {
   title: { default: 'EĞİTİM3D | Birlikte tasarla, öğrenmeye dokun', template: '%s | EĞİTİM3D' },
   description:
@@ -28,9 +30,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/hakkinda">Proje hakkında</Link>
           </nav>
           <div className="header-actions">
-            <Link href="/giris" className="login-link">
-              Giriş Yap
-            </Link>
+            <Suspense
+              fallback={
+                <Link href="/panel" className="login-link">
+                  Hesabım
+                </Link>
+              }
+            >
+              <HeaderAccount className="login-link" />
+            </Suspense>
             <Link href="/panel/talep" className="button small">
               Materyal Talep Et
             </Link>
@@ -42,7 +50,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <Link href="/katalog">Açık katalog</Link>
               <Link href="/okullar">Okullarımız</Link>
-              <Link href="/giris">Giriş Yap</Link>
+              <Suspense fallback={<Link href="/panel">Hesabım</Link>}>
+                <HeaderAccount />
+              </Suspense>
               <Link href="/panel/talep">Materyal Talep Et</Link>
             </div>
           </details>

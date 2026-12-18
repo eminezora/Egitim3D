@@ -13,16 +13,19 @@ type School = { id: string; name: string };
 export function RequestForm({
   schools,
   initial,
+  preset,
 }: {
   schools: School[];
   initial?: { id: string; title: string; details: Record<string, string> };
+  preset?: { title: string; details: Record<string, string> };
 }) {
   const router = useRouter();
   const [id, setId] = useState(initial?.id);
   const [values, setValues] = useState<Record<string, string>>({
     quantity: '1',
+    ...preset?.details,
     ...initial?.details,
-    title: initial?.title || '',
+    title: initial?.title || preset?.title || '',
   });
   const [school, setSchool] = useState('');
   const [busy, setBusy] = useState(false);

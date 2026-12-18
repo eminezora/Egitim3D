@@ -48,7 +48,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </summary>
             <div>
               <Link href="/katalog">Açık katalog</Link>
+              <Link href="/#nasil-calisir">Nasıl çalışır?</Link>
               <Link href="/okullar">Okullarımız</Link>
+              <Link href="/hakkinda">Proje hakkında</Link>
               <Suspense fallback={<Link href="/panel">Hesabım</Link>}>
                 <HeaderAccount />
               </Suspense>
@@ -73,7 +75,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <p>
               <MapPin size={15} /> Ahmetli, Manisa
             </p>
-            <Link href="/hakkinda">Proje ve kullanım koşulları</Link>
+            <Link href="/hakkinda#gizlilik">Gizlilik ve kullanım koşulları</Link>
+            <p>
+              <Link href="/hakkinda#iletisim">Okul ve iletişim</Link>
+            </p>
           </div>
           <div className="footer-note">
             Açık eğitim, ortak gelecek.

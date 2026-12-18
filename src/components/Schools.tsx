@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Field, SubmitForm } from './Forms';
+import { schoolLink } from '@/lib/school-links';
 type School = {
   id?: string;
   code: string;
@@ -47,8 +48,8 @@ export function Schools({ schools }: { schools: School[] }) {
                 {s.code} · {s.district}, {s.province}
                 <br />
                 {s.verification} ·{' '}
-                <a href={s.source_url} target="_blank" rel="noreferrer">
-                  Kaynak
+                <a href={schoolLink(s.code, s.source_url).href} target="_blank" rel="noreferrer">
+                  {schoolLink(s.code, s.source_url).label}
                 </a>
               </small>
             </div>

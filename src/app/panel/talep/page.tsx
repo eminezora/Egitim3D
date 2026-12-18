@@ -1,6 +1,11 @@
 import { member, configured } from '@/lib/supabase';
 import { RequestForm } from '@/components/RequestForm';
-export default async function Page() {
+import { examples } from '@/lib/catalog';
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ materyal?: string | string[] }>;
+}) {
   if (!configured()) return null;
   const { client, profile } = await member();
   if (profile.role === 'student')
@@ -10,6 +15,8 @@ export default async function Page() {
       </div>
     );
   const { data: schools } = await client.from('schools').select('id,name').order('name');
+  const { materyal } = await searchParams;
+  const example = examples.find((r) => r.slug === materyal);
   return (
     <>
       <div className="eyebrow">SINIFINIZDAN BİR İHTİYAÇ</div>
@@ -19,7 +26,23 @@ export default async function Page() {
         kaydedebilir, hazır olduğunuzda doğrudan incelemeye gönderebilirsiniz.
       </p>
       <div className="panel-card">
-        <RequestForm schools={profile.role === 'representative' ? [] : schools || []} />
+        <RequestForm
+          key={example?.slug || 'new'}
+          schools={profile.role === 'representative' ? [] : schools || []}
+          preset={
+            example
+              ? {
+                  title: example.title,
+                  details: {
+                    level: example.level,
+                    grade: example.grade,
+                    subject: example.subject,
+                    outcome: example.outcome,
+                  },
+                }
+              : undefined
+          }
+        />
       </div>
     </>
   );

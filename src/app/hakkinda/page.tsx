@@ -21,7 +21,7 @@ export default function Page() {
           teslimi gerçekleşmiş olarak sunulmaz. Açık katalogdaki dosyasız kartlar, üretim veya
           teslim kaydı değildir.
         </p>
-        <h2>Gizlilik ve kullanım</h2>
+        <h2 id="gizlilik">Gizlilik ve kullanım</h2>
         <p>
           Özel talepler ve referans görselleri okul yetkileri kapsamında erişilir. Kişisel bilgi,
           öğrenci yüzü veya sağlık bilgisi yüklemeyin. Yalnızca paylaşma hakkınız olan dosyaları
@@ -51,7 +51,28 @@ export default function Page() {
         <Link className="button" href="/katalog/parcali-alan">
           Örnek paketi incele
         </Link>
-        <h2>Doğrulama kaynakları</h2>
+        <h2 id="iletisim">Proje ve okul iletişimi</h2>
+        <p>Proje okulu: Ahmetli Şehit Hakkı Erdoğan Mesleki ve Teknik Anadolu Lisesi.</p>
+        <ul>
+          <li>
+            <a href="https://ahmetlimeslekiveteknikanadolu.meb.k12.tr/">Okulun resmî web sitesi</a>
+          </li>
+          <li>
+            <a href="https://ahmetlimeslekiveteknikanadolu.meb.k12.tr/tema/iletisim.php">
+              Okulun resmî iletişim sayfası
+            </a>
+          </li>
+          <li>
+            Telefon: <a href="tel:+902367681040">0236 768 10 40</a>
+          </li>
+        </ul>
+        <p>
+          Materyal talepleri için{' '}
+          <Link href="/okullar">okulunuzu seçip üyelik başvurusu yapın</Link>. Onaylanan hesabınızla{' '}
+          <Link href="/panel/talep">talep oluşturabilir</Link> ve gelişmeleri panelden
+          izleyebilirsiniz.
+        </p>
+        <h2 id="kaynaklar">Doğrulama kaynakları</h2>
         <ul>
           <li>
             <a href="https://www.meb.gov.tr/baglantilar/okullar/">MEB okul rehberi</a>
@@ -70,6 +91,11 @@ export default function Page() {
             </a>
           </li>
           <li>
+            <a href="https://www.coskunozegitimvakfi.org/tr/burs-ve-destek-programlari/cevher-hibe-programi">
+              CEVHER Hibe Programı — resmî program sayfası
+            </a>
+          </li>
+          <li>
             <a href="https://www.coskunozegitimvakfi.org/pdf/CEVHER-Hibe-Programi-2026-Basvuru-Rehberi.pdf">
               CEVHER 2026 Başvuru Rehberi
             </a>
@@ -77,8 +103,9 @@ export default function Page() {
         </ul>
         <p className="muted">
           Başlangıç okul bilgileri başvuru sahibinin listesine dayanır; güncel kurum durumu ve
-          temsil yetkisi yönetici tarafından ayrıca doğrulanır. CEVHER PDF’si ve okul tanıtım
-          sayfası geliştirme sırasında erişilemedi; teknik uygunluk teyidi yapılmış sayılmaz.
+          temsil yetkisi yönetici tarafından ayrıca doğrulanır. Kaynak bağlantıları 18 Aralık 2026
+          tarihinde kontrol edilmiştir. CEVHER bağlantıları program hakkında bilgi içindir; bu
+          projenin hibe desteği aldığı anlamına gelmez.
         </p>
       </article>
     </>

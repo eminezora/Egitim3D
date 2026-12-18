@@ -5,6 +5,7 @@ import { examples } from '@/lib/catalog';
 import { Art } from '@/components/Art';
 import { db, configured } from '@/lib/supabase';
 import { Download } from 'lucide-react';
+import { resourceGuides } from '@/lib/resource-guides';
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const r = (await resources()).find((x) => x.slug === slug);
@@ -34,6 +35,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     }
   }
   const sample = slug === 'parcali-alan';
+  const guide = resourceGuides[slug];
   return (
     <>
       <div className="page-intro">
@@ -59,34 +61,35 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <p>
               {sample
                 ? 'Öğrenciler paralelkenarın sol üçgenini sağa taşıyarak bir dikdörtgen oluşturur. Taban ve yükseklik sabit kalırken neden alanın korunduğunu tartışır.'
-                : r.description}
+                : guide?.activity || r.description}
             </p>
             <h2>Öğretmen yönergesi</h2>
             <p>
               {metadata.teacher_guide ||
                 (sample
                   ? 'Önce parçaları birleştirin. Tabanı ve dik yüksekliği gösterin. Kesilen üçgeni diğer yana taşımadan önce öğrencilerden tahmin isteyin. Parçaların kaybolmadığını, boşluk veya üst üste binme olmadığını kontrol edin.'
-                  : 'Bu fikir için öğretmen yönergesi ve güvenlik değerlendirmesi henüz hazırlanmadı.')}
+                  : guide?.teacher || 'Öğretmen yönergesi kaynak paketinde yer alır.')}
             </p>
             <h2>Öğrenci görevi</h2>
             <p>
               {metadata.student_task ||
                 (sample
                   ? 'Parçaları dikdörtgen yapacak şekilde düzenle. Hangi uzunluklar aynı kaldı? Alanın neden değişmediğini bir arkadaşına açıkla.'
-                  : 'İhtiyaca uygun öğrenci görevi proje öğretmeniyle birlikte hazırlanacaktır.')}
+                  : guide?.task || 'Öğrenci görevi kaynak paketinde yer alır.')}
             </p>
             <h2>Değerlendirme rubriği</h2>
             <p>
               {metadata.rubric ||
                 (sample
                   ? 'Şekli dönüştürme (0–2), taban ve yüksekliği belirleme (0–2), alanın korunmasını gerekçelendirme (0–2). Başarı ölçütü: en az 4/6; gerekçede parçaların korunmasına değinme.'
-                  : 'Henüz yayımlanmadı.')}
+                  : guide?.assessment || 'Değerlendirme ölçütleri kaynak paketinde yer alır.')}
             </p>
             <h2>Baskı ve güvenlik</h2>
             <p>
               {sample
                 ? 'PLA; 0,2 mm katman; %15 dolgu; desteksiz; 3 mm kalınlık. STL milimetre birimindedir. Sınıf kullanımından önce öğretmen kenarları, dayanıklılığı ve yaşa uygunluğu kontrol etmelidir. Bu örnek henüz fiziksel sınıf pilotundan geçmedi.'
-                : 'İndirilen paketteki baskı ayarlarını ve onaylı sürüm bilgilerini inceleyin.'}
+                : guide?.design ||
+                  'İndirilen paketteki baskı ayarlarını ve onaylı sürüm bilgilerini inceleyin.'}
             </p>
           </article>
           <aside className="panel-card">
@@ -132,22 +135,30 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 )}
               </div>
             ) : (
-              <p className="muted">
-                Bu kaynak bir geliştirme fikridir. Model ve dosyalar hazır olmadığı için indirme
-                bağlantısı yoktur.
-              </p>
+              <>
+                <p className="muted">
+                  Etkinlik ve tasarım önerisi hazırdır. İndirilebilir 3B model henüz üretilmedi;
+                  yukarıdaki içerik öğretmenin uyarlayacağı bir taslaktır.
+                </p>
+                <Link className="button" href={'/giris?materyal=' + encodeURIComponent(slug)}>
+                  Bu materyali talep et
+                </Link>
+                <p className="muted">
+                  Başlık, sınıf ve ders bilgileri talep formuna aktarılır. Öğrenme hedefini güncel
+                  ders planınıza göre kontrol edin.
+                </p>
+              </>
             )}
             <hr />
             <h3>Paylaşım koşulları</h3>
             <p>{metadata.license || 'CC BY 4.0'}</p>
-            <p>
-              {metadata.attribution ||
-                'EĞİTİM3D — Parçalı Alan Seti, 2026. Diğer kartlar geliştirme fikridir.'}
-            </p>
+            <p>{metadata.attribution || `EĞİTİM3D — ${r.title}, 2026.`}</p>
             <p className="muted">
               {sample
                 ? 'Özgün dijital örnek; model geometrisi ve ders içeriği bu proje için üretildi. Moodle içe aktarma teyidi bekliyor.'
-                : 'Yayımlanan dosyaların sürümü öğretmen veya yönetici tarafından onaylanır.'}
+                : !r.ready
+                  ? 'Bu sayfadaki özgün etkinlik taslağı, üretilmiş veya güvenlik onayı verilmiş bir model anlamına gelmez.'
+                  : 'Yayımlanan dosyaların sürümü öğretmen veya yönetici tarafından onaylanır.'}
             </p>
             <Link href="/hakkinda#paketler" className="text-link">
               Moodle içe aktarma adımları

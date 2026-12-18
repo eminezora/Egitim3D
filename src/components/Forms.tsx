@@ -110,7 +110,13 @@ export function Field({
     </label>
   );
 }
-export function AuthForm({ mode = 'login' }: { mode?: 'login' | 'reset' | 'password' }) {
+export function AuthForm({
+  mode = 'login',
+  redirectTo = '/panel',
+}: {
+  mode?: 'login' | 'reset' | 'password';
+  redirectTo?: string;
+}) {
   const [reset, setReset] = useState(mode === 'reset');
   const password = mode === 'password';
   return (
@@ -118,7 +124,7 @@ export function AuthForm({ mode = 'login' }: { mode?: 'login' | 'reset' | 'passw
       <SubmitForm
         endpoint="/api/auth"
         button={password ? 'Parolamı belirle' : reset ? 'Sıfırlama bağlantısı gönder' : 'Giriş Yap'}
-        redirect={password || !reset ? '/panel' : undefined}
+        redirect={password || !reset ? redirectTo : undefined}
         success="Bağlantı, kayıtlı bir hesap varsa e-posta adresinize gönderildi."
         transform={(raw) =>
           password
